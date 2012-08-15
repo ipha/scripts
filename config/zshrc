@@ -1,4 +1,4 @@
-PATH=~/Dropbox/Public/scripts:$PATH
+PATH=~/Documents/scripts:$PATH
 
 ###########################################################        
 # Options for Zsh
