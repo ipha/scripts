@@ -1,5 +1,9 @@
 PATH=~/Projects/scripts:$PATH
 CDPATH=.:~
+##########################################################
+# Set dircolors
+eval $(dircolors)
+
 ###########################################################        
 # Options for Zsh
 
