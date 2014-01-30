@@ -1,4 +1,4 @@
-PATH=~/Projects/scripts:$PATH
+PATH=~/.bin:$PATH
 CDPATH=.:~
 ##########################################################
 # Set dircolors
