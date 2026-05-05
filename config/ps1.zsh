@@ -18,12 +18,37 @@ if [ -n "$SSH_CLIENT" ]; then
     DISPHOST="@%M"
 fi
 
-PS1_2="%F{$F2}%K{$B2} %n %F{$B2}%K{$B3}"
-PS1_3="%F{$F3}%K{$B3} %~ %F{$B3}%k %f"
-SEG0="%F{$C1}%f"
-SEG1="%K{$C1}$DISPUSER$DISPHOST%k%F{$C1}%K{$C2}%f%k"
-SEG2="%K{$C2} %~ %F{$C2}%K{$C3}%f%k"
-SEG3="%K{$C3}%F{$C3}%K{$C4}%f%k"
-SEG4="%K{$C4}%F{$C4}%k%f%k"
+SEG1_START="%F{$C1}%f%K{$C1}"
+SEG1="$DISPUSER$DISPHOST"
+SEG2_START="%F{$C1}%K{$C2}%f%K{$C2}"
+SEG2=" %~ "
+SEG3_START="%F{$C2}%K{$C3}%f%K{$C3}"
+SEG3=" abc "
+SEG4_START="%F{$C3}%K{$C4}%f%K{$C4}"
+SEG4=" 123 "
+SEG_END="%F{$C4}%k%f%k"
 
-PROMPT="${SEG0}${SEG1}${SEG2}${SEG3}${SEG4} "
+# here be dragons
+isthisgit() {
+    if [ -d ./.git ] || [ -d ../.git ] || [ -d ../../.git ] || [ -d ../../../.git ]; then
+        return 0
+    else
+        return -1
+    fi
+}
+
+precmd() {
+    # git
+    if isthisgit; then
+        SEG3=" $(git branch) "
+    else
+        SEG3=""
+    fi
+    # python
+    if [ -n "$VIRTUAL_ENV_PROMPT" ]; then
+        SEG4="  ${VIRTUAL_ENV_PROMPT} "
+    else
+        SEG4=""
+    fi
+    PROMPT="${SEG1_START}${SEG1}${SEG2_START}${SEG2}${SEG3_START}${SEG3}${SEG4_START}${SEG4}${SEG_END} "
+}

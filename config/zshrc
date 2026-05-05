@@ -118,16 +118,7 @@ fi
 
 ################################################################################
 # Prompt
-
-if (( $+commands[starship] )); then
-    export STARSHIP_CONFIG=~/.bin/config/starship.toml
-    eval "$(starship init zsh)"
-#elif (( $+commands[git] )); then
-#    znap source romkatv/powerlevel10k
-#    [ -f ~/.bin/config/p10k.zsh ] && source ~/.bin/config/p10k.zsh
-else
-    source ~/.bin/config/ps1.zsh
-fi
+source ~/.bin/config/ps1.zsh
 
 ################################################################################
 # SSH Agent
@@ -210,8 +201,6 @@ alias gma='cd /mnt/zed/media/anime'
 alias gmt='cd /mnt/zed/media/tv'
 alias gmm='cd /mnt/zed/media/movies'
 
-alias winboot='sudo efibootmgr -n $(efibootmgr | grep Windows | cut -c 5-8) && reboot'
-
 alias zlist='zfs list -t filesystem,snapshot,volume | grep -v storage\@'
 
 alias yt-dlp='yt-dlp --embed-subs --embed-metadata --merge-output-format=mkv'
@@ -277,12 +266,21 @@ elif [ -f /usr/bin/zypper ]; then
     alias yr='sudo zypper rm -u'
 fi
 
-# gimp shortcut
-if [ ! -f /usr/bin/gimp ] && [ -f /usr/bin/gimp-2.99 ]; then
-    alias gimp='gimp-2.99'
+# 7z compat
+if [ $+commands[7zz] -gt $+commands[7z] ]; then
+    alias 7z='7zz'
 fi
 
-[ -f /usr/bin/fortune ] && fortune -a -s
+# vscode compat
+if [ $+commands[codium] -gt $+commands[code] ]; then
+    alias code='codium'
+fi
+
+# zed compat
+if [ -f /usr/bin/zeditor ]; then
+    alias zed='zeditor'
+fi
+
 
 #zpool status -x
 
